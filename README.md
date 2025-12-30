@@ -4,10 +4,15 @@ An AI-powered travel planning application that combines an intelligent multi-age
 
 ## 🎬 Demo
 
-<video width="100%" controls>
-  <source src="./assets/demo.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+## Demo Video
+
+<div align="center">
+  <a href="https://www.youtube.com/watch?v=cZL_r0UEiCc">
+    <img src="https://img.youtube.com/vi/cZL_r0UEiCc/maxresdefault.jpg" alt="Watch the video" style="width:100%;">
+  </a>
+</div>
+
+[Click here to watch the full demo on YouTube](https://www.youtube.com/watch?v=cZL_r0UEiCc)
 
 <!-- 
 Option B - Using a GIF:
