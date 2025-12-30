@@ -1,0 +1,55 @@
+# ====================================
+# Root .gitignore
+# ====================================
+# This file contains project-wide ignore patterns.
+# See backend/.gitignore and frontend/.gitignore for
+# specific patterns for each subdirectory.
+# ====================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# IDE & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+.env.test
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+tmp/
+temp/
+
+# Dependencies (top-level, if any)
+node_modules/
+
+# OS-specific
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,602 @@
+/* ============================================
+   FONT IMPORTS
+   ============================================ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Synchronized pulse animation for filter buttons */
+@keyframes sync-pulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+  }
+  50% {
+    opacity: 0.8;
+    box-shadow: 0 0 30px rgba(99, 102, 241, 0.6);
+  }
+}
+
+.animate-sync-pulse {
+  animation: sync-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Shimmer animation for thinking/loading states */
+@keyframes shimmer {
+  0% {
+    opacity: 0.5;
+    transform: translateX(-100%);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.5;
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* ============================================
+   V-OS DESIGN SYSTEM - CSS VARIABLES
+   ============================================ */
+
+:root {
+  /* Canvas Layers */
+  --canvas-base: #0F0F10;
+  --canvas-surface: #151516;
+  --canvas-highlight: #222326;
+
+  /* Text Hierarchy */
+  --text-primary: #F4F5F8;
+  --text-secondary: #8A8F98;
+  --text-tertiary: #575C66;
+
+  /* Semantic States */
+  --color-error: #D25E65;
+  --color-success: #46A758;
+  --color-warning: #B8860B;
+  --color-info: #5E6AD2;
+
+  /* Brand Colors */
+  --brand-indigo: #5E6AD2;
+  --brand-rose: #A84376;
+
+  /* The Magic Gradient */
+  --gradient-magic: linear-gradient(135deg, #5E6AD2 0%, #A84376 100%);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 30px rgba(94, 106, 210, 0.4);
+
+  /* Glassmorphism */
+  --glass-bg: rgba(34, 35, 38, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-blur: 12px;
+
+  /* Z-Index Scale */
+  --z-base: 0;
+  --z-dropdown: 10;
+  --z-sticky: 20;
+  --z-modal: 30;
+  --z-toast: 40;
+  --z-cursor: 50;
+
+  /* Transitions */
+  --transition-micro: 150ms ease-out;
+  --transition-reduced: 200ms ease-out;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-canvas-base text-text-primary;
+    font-size: 15px;
+    line-height: 1.625;
+  }
+
+  /* Headings */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-semibold tracking-tighter;
+    line-height: 1.1;
+  }
+
+  h1 {
+    @apply text-xl;
+  }
+
+  h2 {
+    @apply text-lg;
+  }
+
+  h3 {
+    @apply text-base font-medium;
+  }
+
+  /* Links */
+  a {
+    @apply text-brand-indigo transition-colors duration-micro;
+  }
+
+  a:hover {
+    @apply text-brand-rose;
+  }
+
+  /* Focus Ring */
+  :focus-visible {
+    outline: 2px solid var(--brand-indigo);
+    outline-offset: 2px;
+  }
+
+  /* Disable focus outline on Recharts graph elements */
+  .recharts-wrapper,
+  .recharts-wrapper *,
+  .recharts-surface,
+  .recharts-surface *,
+  .select-none svg,
+  .select-none svg * {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  .recharts-wrapper:focus,
+  .recharts-wrapper:focus-visible,
+  .recharts-surface:focus,
+  .recharts-surface:focus-visible {
+    outline: none !important;
+  }
+
+  /* Text Selection */
+  ::selection {
+    background: var(--brand-indigo);
+    color: white;
+  }
+
+  /* Scrollbar Styling (Dark Mode) */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--canvas-highlight);
+    border-radius: var(--radius-full);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-tertiary);
+  }
+
+  /* Firefox Scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--canvas-highlight) transparent;
+  }
+
+  /* Placeholder Text */
+  ::placeholder {
+    color: var(--text-tertiary);
+    opacity: 1;
+  }
+
+  /* Disabled State */
+  :disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    color: var(--text-tertiary);
+  }
+}
+
+/* ============================================
+   COMPONENT UTILITIES
+   ============================================ */
+
+@layer components {
+
+  /* Glass Surface */
+  .glass-surface {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+  }
+
+  /* Omnibar Glass (Extra blur) */
+  .glass-omnibar {
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-border);
+  }
+
+  /* Magic Gradient Background */
+  .bg-magic-gradient {
+    background: var(--gradient-magic);
+  }
+
+  /* Magic Gradient Text */
+  .text-magic-gradient {
+    background: var(--gradient-magic);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glow Effect */
+  .glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .glow-pulse {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  /* Conflict Indicator (Red Hatch) */
+  .conflict-hatch {
+    background: repeating-linear-gradient(45deg,
+        transparent,
+        transparent 4px,
+        rgba(210, 94, 101, 0.3) 4px,
+        rgba(210, 94, 101, 0.3) 8px);
+  }
+
+  /* Drop Zone */
+  .drop-zone {
+    @apply border-2 border-dashed border-canvas-highlight rounded-lg;
+    transition: all var(--transition-micro);
+  }
+
+  .drop-zone-active {
+    @apply border-brand-indigo bg-brand-indigo/10;
+  }
+
+  /* Event Card */
+  .event-card {
+    @apply glass-surface rounded-lg p-4 transition-shadow duration-micro;
+  }
+
+  .event-card:hover {
+    box-shadow: var(--shadow-md);
+  }
+
+  .event-card.dragging {
+    @apply opacity-50;
+  }
+
+  /* Ghost Card (Drag Preview) */
+  .ghost-card {
+    @apply pointer-events-none;
+    transform: scale(0.95) rotate(-2deg);
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Mini Card (Chat) */
+  .mini-card {
+    @apply glass-surface rounded-lg p-3 cursor-grab;
+    transition: all var(--transition-micro);
+  }
+
+  .mini-card:hover {
+    @apply bg-canvas-highlight;
+    box-shadow: var(--shadow-md);
+  }
+
+  .mini-card:active {
+    @apply cursor-grabbing;
+  }
+
+  /* Gap Visualizer */
+  .gap-visualizer {
+    @apply border-2 border-dashed border-canvas-highlight rounded-lg;
+    @apply flex items-center justify-center;
+    @apply text-text-secondary text-sm;
+  }
+
+  /* Snap Slot */
+  .snap-slot {
+    @apply h-1 bg-brand-indigo/30 rounded-full opacity-0;
+    transition: all var(--transition-micro);
+  }
+
+  .snap-slot.visible {
+    @apply opacity-100 h-16 bg-brand-indigo/20;
+  }
+
+  /* Timeline Marker */
+  .timeline-marker {
+    @apply w-6 h-6 rounded-full flex items-center justify-center;
+    @apply text-xs font-mono font-medium;
+    @apply bg-brand-indigo text-white;
+  }
+
+  /* Category Icons */
+  .category-icon {
+    @apply w-5 h-5 text-text-secondary;
+  }
+
+  .category-icon.flight {
+    @apply text-blue-400;
+  }
+
+  .category-icon.lodging {
+    @apply text-purple-400;
+  }
+
+  .category-icon.activity {
+    @apply text-green-400;
+  }
+
+  .category-icon.food {
+    @apply text-orange-400;
+  }
+
+  .category-icon.transit {
+    @apply text-cyan-400;
+  }
+}
+
+/* ============================================
+   BUTTON VARIANTS
+   ============================================ */
+
+@layer components {
+
+  /* Base Button */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2;
+    @apply font-medium rounded-lg transition-all duration-micro;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo focus-visible:ring-offset-2 focus-visible:ring-offset-canvas-base;
+  }
+
+  /* Size Variants */
+  .btn-sm {
+    @apply py-1 px-2.5 text-sm;
+  }
+
+  .btn-md {
+    @apply py-2 px-4 text-sm;
+  }
+
+  .btn-lg {
+    @apply py-3 px-6 text-base;
+  }
+
+  /* Primary Button (Magic Gradient) */
+  .btn-primary {
+    @apply bg-magic-gradient text-white;
+    @apply hover:shadow-glow;
+  }
+
+  /* Secondary Button */
+  .btn-secondary {
+    @apply bg-canvas-highlight text-text-primary;
+    @apply hover:bg-canvas-surface;
+  }
+
+  /* Ghost Button */
+  .btn-ghost {
+    @apply bg-transparent text-text-secondary;
+    @apply hover:bg-canvas-highlight hover:text-text-primary;
+  }
+
+  /* Destructive Button */
+  .btn-destructive {
+    @apply bg-status-error/20 text-status-error;
+    @apply hover:bg-status-error/30;
+  }
+}
+
+/* ============================================
+   FORM INPUTS
+   ============================================ */
+
+@layer components {
+  .input {
+    @apply w-full bg-canvas-highlight text-text-primary;
+    @apply rounded-lg px-4 py-2;
+    @apply border border-transparent;
+    @apply placeholder:text-text-tertiary;
+    @apply transition-all duration-micro;
+    @apply focus:border-brand-indigo focus:ring-0;
+  }
+
+  .input-lg {
+    @apply py-4 text-lg;
+  }
+
+  /* Omnibar (Magic Input) */
+  .omnibar {
+    @apply glass-omnibar rounded-lg px-6 py-4;
+    @apply text-lg text-text-primary;
+    @apply transition-all duration-micro;
+  }
+
+  .omnibar:focus {
+    @apply shadow-glow;
+  }
+}
+
+/* ============================================
+   AVATAR UTILITIES
+   ============================================ */
+
+@layer components {
+  .avatar {
+    @apply rounded-full object-cover;
+  }
+
+  .avatar-sm {
+    @apply w-5 h-5;
+  }
+
+  /* 20px - Live cursors */
+  .avatar-md {
+    @apply w-8 h-8;
+  }
+
+  /* 32px - Chat bubbles */
+  .avatar-lg {
+    @apply w-12 h-12;
+  }
+
+  /* 48px - Profile */
+}
+
+/* ============================================
+   TOAST NOTIFICATIONS
+   ============================================ */
+
+@layer components {
+  .toast {
+    @apply glass-surface rounded-lg p-4;
+    @apply flex items-center gap-3;
+    @apply shadow-lg;
+  }
+
+  .toast-success {
+    @apply border-l-4 border-status-success;
+  }
+
+  .toast-error {
+    @apply border-l-4 border-status-error;
+  }
+
+  .toast-warning {
+    @apply border-l-4 border-status-warning;
+  }
+
+  .toast-info {
+    @apply border-l-4 border-status-info;
+  }
+}
+
+/* ============================================
+   REDUCED MOTION
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 200ms !important;
+  }
+}
+
+/* ============================================
+   OFFLINE INDICATOR
+   ============================================ */
+
+@layer components {
+  .offline-banner {
+    @apply sticky top-0 z-toast;
+    @apply bg-status-warning/20 text-status-warning;
+    @apply px-4 py-2 text-sm text-center;
+    @apply border-b border-status-warning/30;
+  }
+}
+
+/* ============================================
+   MULTIPLAYER CURSORS
+   ============================================ */
+
+@layer components {
+  .live-cursor {
+    @apply pointer-events-none fixed z-cursor;
+    @apply transition-transform duration-75;
+  }
+
+  .cursor-name-tag {
+    @apply absolute left-4 top-4;
+    @apply px-2 py-0.5 rounded-full;
+    @apply text-xs font-medium text-white;
+    @apply whitespace-nowrap;
+  }
+}
+
+/* ============================================
+   CUSTOM SCROLLBAR STYLES
+   ============================================ */
+
+/* Webkit browsers (Chrome, Safari, Edge) */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Firefox */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
+/* Left-side scrollbar for chat interface */
+.scrollbar-thin-left {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
+.scrollbar-thin-left::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scrollbar-thin-left::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin-left::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+.scrollbar-thin-left::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}

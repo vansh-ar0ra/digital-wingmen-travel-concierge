@@ -1,0 +1,35 @@
+{
+  "state": {
+    "current_date": "2026-08-01 00:00",
+    "user_profile": {
+      "passport_nationality": "Indian Citizen",
+      "marital_status": "unmarried",
+      "seat_preference": "window",
+      "food_preference": "vegetarian",
+      "allergies": [],
+      "likes": [],
+      "dislikes": [],
+      "price_sensitivity": [],
+      "home": {
+        "event_type": "home",
+        "address": "Northwest Moti Bagh, New Delhi, India",
+        "local_prefer_mode": ""
+      }
+    },
+    "itinerary": {},
+    "origin": "",
+    "destination": "",
+    "start_date": "",
+    "end_date": "",
+    "outbound_flight_selection": "",
+    "outbound_seat_number": "",
+    "return_flight_selection": "",
+    "return_seat_number": "",
+    "hotel_selection": "",
+    "room_selection": "",
+    "poi": "",
+    "itinerary_datetime": "",
+    "itinerary_start_date": "",
+    "itinerary_end_date": ""
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "version": "1.0",
+  "trips": [
+    {
+      "id": "trip-switzerland-2026",
+      "title": "Switzerland Adventure",
+      "description": "7-day Schengen visa trip exploring Swiss Alps, lakes, and historic towns",
+      "startDate": "2026-09-26",
+      "endDate": "2026-10-02",
+      "timezone": "Europe/Zurich",
+      "destination": "Switzerland",
+      "days": [
+        {
+          "dayId": "day-1",
+          "date": "2025-10-12",
+          "displayName": "Day 1: Tokyo Arrival",
+          "events": [
+            {
+              "id": "event-flight-1",
+              "title": "Flight to Tokyo",
+              "description": "Direct flight from San Francisco to Tokyo Narita",
+              "category": "flight",
+              "startTime": "08:00",
+              "endTime": "14:00",
+              "location": {
+                "name": "Narita International Airport",
+                "address": "Narita, Chiba Prefecture, Japan",
+                "coordinates": {
+                  "lat": 35.7647,
+                  "lng": 140.3864
+                }
+              },
+              "bookingReference": "UA1234",
+              "confirmationNumber": "ABC123XYZ",
+              "price": {
+                "amount": 850,
+                "currency": "USD",
+                "displayText": "$850"
+              },
+              "status": "confirmed",
+              "createdAt": "2025-09-15T10:00:00Z",
+              "updatedAt": "2025-09-15T10:00:00Z"
+            },
+            {
+              "id": "event-hotel-1",
+              "title": "Check-in: Hotel Nolitan",
+              "description": "Modern boutique hotel in Shinjuku district",
+              "category": "lodging",
+              "startTime": "16:00",
+              "endTime": "17:00",
+              "location": {
+                "name": "Hotel Nolitan",
+                "address": "3-1-1 Shinjuku, Shinjuku-ku, Tokyo",
+                "coordinates": {
+                  "lat": 35.6895,
+                  "lng": 139.6917
+                },
+                "placeId": "ChIJExample123"
+              },
+              "rating": 4.8,
+              "ratingCount": 320,
+              "price": {
+                "amount": 320,
+                "currency": "USD",
+                "displayText": "$320"
+              },
+              "imageUrl": "https://example.com/hotel-nolitan.jpg",
+              "confirmationNumber": "HN-123456",
+              "status": "confirmed",
+              "notes": "Early check-in confirmed. Ask for room with city view.",
+              "tags": [
+                "boutique",
+                "central location",
+                "wifi"
+              ],
+              "createdAt": "2025-09-15T10:30:00Z",
+              "updatedAt": "2025-09-15T10:30:00Z"
+            },
+            {
+              "id": "event-restaurant-1",
+              "title": "Dinner at Sushi Dai",
+              "description": "Legendary sushi restaurant, formerly at Tsukiji Market",
+              "category": "food",
+              "startTime": "18:00",
+              "endTime": "20:00",
+              "location": {
+                "name": "Sushi Dai",
+                "address": "Toyosu Market, Koto-ku, Tokyo"
+              },
+              "rating": 4.9,
+              "ratingCount": 450,
+              "price": {
+                "amount": 89,
+                "currency": "USD",
+                "displayText": "$89"
+              },
+              "status": "confirmed",
+              "notes": "Arrive by 5:30 PM to avoid long wait. Cash only.",
+              "tags": [
+                "sushi",
+                "traditional",
+                "must-try",
+                "popular"
+              ],
+              "createdAt": "2025-09-15T11:00:00Z",
+              "updatedAt": "2025-09-15T11:00:00Z"
+            }
+          ],
+          "notes": "First day in Tokyo. Take it easy, recover from jet lag. Explore Shinjuku area in evening."
+        },
+        {
+          "dayId": "day-2",
+          "date": "2025-10-13",
+          "displayName": "Day 2: Cultural Exploration",
+          "events": [
+            {
+              "id": "event-activity-1",
+              "title": "Visit Senso-ji Temple",
+              "description": "Tokyo's oldest and most significant Buddhist temple",
+              "category": "activity",
+              "startTime": "09:00",
+              "endTime": "11:00",
+              "location": {
+                "name": "Senso-ji Temple",
+                "address": "2-3-1 Asakusa, Taito-ku, Tokyo",
+                "coordinates": {
+                  "lat": 35.7148,
+                  "lng": 139.7967
+                }
+              },
+              "rating": 4.7,
+              "ratingCount": 15000,
+              "price": {
+                "amount": 0,
+                "currency": "USD",
+                "displayText": "Free"
+              },
+              "imageUrl": "https://example.com/sensoji.jpg",
+              "status": "confirmed",
+              "notes": "Visit early to avoid crowds. Don't miss Nakamise shopping street.",
+              "tags": [
+                "temple",
+                "cultural",
+                "free",
+                "photography"
+              ],
+              "createdAt": "2025-09-15T12:00:00Z",
+              "updatedAt": "2025-09-15T12:00:00Z"
+            },
+            {
+              "id": "event-transit-1",
+              "title": "Train to Harajuku",
+              "category": "transit",
+              "startTime": "11:30",
+              "endTime": "12:00",
+              "location": {
+                "name": "JR Harajuku Station"
+              },
+              "price": {
+                "amount": 3,
+                "currency": "USD",
+                "displayText": "$3"
+              },
+              "notes": "Use JR Pass",
+              "createdAt": "2025-09-15T12:15:00Z",
+              "updatedAt": "2025-09-15T12:15:00Z"
+            },
+            {
+              "id": "event-food-2",
+              "title": "Lunch at Kawaii Monster Cafe",
+              "description": "Colorful and quirky themed cafe in Harajuku",
+              "category": "food",
+              "startTime": "12:30",
+              "endTime": "14:00",
+              "location": {
+                "name": "Kawaii Monster Cafe",
+                "address": "4F YM Square Bldg., 4-31-10 Jingumae, Shibuya-ku, Tokyo"
+              },
+              "rating": 4.3,
+              "ratingCount": 890,
+              "price": {
+                "amount": 45,
+                "currency": "USD",
+                "displayText": "$45"
+              },
+              "status": "confirmed",
+              "tags": [
+                "unique",
+                "instagram-worthy",
+                "themed"
+              ],
+              "createdAt": "2025-09-15T12:30:00Z",
+              "updatedAt": "2025-09-15T12:30:00Z"
+            }
+          ],
+          "notes": "Focus on Asakusa and Harajuku areas. Lots of walking, wear comfortable shoes."
+        }
+      ],
+      "travelers": [
+        {
+          "id": "traveler-1",
+          "name": "John Doe",
+          "email": "john.doe@example.com"
+        },
+        {
+          "id": "traveler-2",
+          "name": "Jane Smith",
+          "email": "jane.smith@example.com"
+        }
+      ],
+      "budget": {
+        "total": 5000,
+        "spent": 1307,
+        "currency": "USD"
+      },
+      "createdAt": "2025-09-15T10:00:00Z",
+      "updatedAt": "2025-09-15T14:30:00Z",
+      "settings": {
+        "defaultEventDuration": 2,
+        "workingHoursStart": "08:00",
+        "workingHoursEnd": "22:00"
+      }
+    }
+  ],
+  "currentTripId": "trip-tokyo-2025"
+}
